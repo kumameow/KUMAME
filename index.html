@@ -3,264 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KUMAME คลิปเล่นเกมกับเพื่อน</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+<title>KUMAME</title>
 <style>
-:root{
-  --butter:#fff0b8; --cream:#fffaea; --honey:#f3bd4a; --tan:#d9a870;
-  --fur:#8a5a35; --bark:#5c3820; --ink:#3a2112; --soft:#7a5337;
-  --head:"Mali","Anuphan",sans-serif; --body:"Anuphan","Leelawadee UI",sans-serif;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--butter);color:var(--ink);font:400 16px/1.6 var(--body);min-height:100vh}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--bark);outline-offset:3px}
-.wrap{max-width:1320px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 48px}
-
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap}
-h1{margin:0;font:700 clamp(2.4rem,5vw,3.6rem)/1.1 var(--head);color:var(--bark)}
-header p{margin:4px 0 0;color:var(--soft)}
-.drive{color:var(--bark);font-weight:600;text-underline-offset:4px;padding:8px 0}
-
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;margin-top:122px;align-items:start}
-.stage.solo{grid-template-columns:minmax(0,1fr)}
-
-/* ป้ายประกาศ */
-.notice{display:flex;align-items:center;gap:16px;margin-top:20px;padding:14px 20px;background:var(--cream);border-radius:20px}
-.horn{font-size:1.75rem;line-height:1}
-.notice p{margin:0}
-
-/* หมีเกาะขอบจอ */
-.den{position:relative}
-.bear{position:absolute;left:50%;bottom:calc(100% - 26px);width:210px;margin-left:-105px;display:block}
-.paws{position:absolute;left:50%;top:-14px;width:290px;margin-left:-145px;z-index:2;pointer-events:none;display:block}
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;background:#fff0b8}
+svg{width:min(70vw,60vh,420px);height:auto;display:block}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
-.screen{position:relative;z-index:1;background:var(--bark);border-radius:28px;padding:14px}
-.screen iframe{display:block;width:100%;aspect-ratio:4/3;max-height:76vh;border:0;border-radius:16px;background:var(--ink)}
-.solo .screen iframe{aspect-ratio:auto!important;height:min(68vh,640px);background:var(--cream)}
-
-.now{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap;margin-top:18px}
-.now h2{margin:0;font:700 1.35rem/1.4 var(--head);overflow-wrap:anywhere;flex:1 1 280px;min-width:0}
-.ctrl{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:0;border-radius:999px;background:var(--honey);padding:9px 18px;font-weight:600;white-space:nowrap}
-a.btn{text-decoration:none;color:var(--ink)}
-.tip{margin:14px 0 0}
-.dl{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:16px}
-.dl .btn{font-size:1.125rem;padding:12px 28px}
-.dl p{margin:0;flex:1 1 260px;color:var(--soft)}
-.btn:hover{background:#ffcf66}
-.btn.plain{background:var(--cream)}
-.btn.plain:hover{background:#fff}
-
-/* รายการคลิป */
-.list{background:var(--cream);border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:12px;max-height:min(760px,calc(100vh - 48px));position:sticky;top:24px}
-.list h2{margin:4px 8px 0;font:700 1.2rem/1.4 var(--head)}
-.list input{width:100%;border:2px solid var(--tan);background:#fff;border-radius:999px;padding:8px 16px}
-.list input::placeholder{color:var(--soft)}
-ul{list-style:none;margin:0;padding:4px;overflow-y:auto;min-height:0;scrollbar-color:var(--tan) transparent}
-li.row{display:flex;align-items:center;gap:4px}
-.get{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--bark)}
-.get:hover{background:var(--honey)}
-.clip{flex:1;min-width:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:16px;padding:8px}
-.clip:hover{background:var(--butter)}
-.clip[aria-current=true]{background:var(--honey)}
-.thumb{aspect-ratio:16/9;border-radius:10px;background:var(--tan);overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
-.kind{font-size:.875rem;color:var(--soft)}
-.clip[aria-current=true] .kind{color:var(--ink)}
-.none{padding:24px 12px;text-align:center;color:var(--soft)}
-
-@media(max-width:960px){
-  .stage{grid-template-columns:minmax(0,1fr)}
-  .list{position:static;max-height:none}
-  ul{overflow:visible}
-}
-@media(max-width:520px){
-  .stage{margin-top:94px}
-  .bear{width:160px;margin-left:-80px;bottom:calc(100% - 20px)}
-  .paws{width:220px;margin-left:-110px;top:-10px}
-  .screen{padding:8px;border-radius:20px}
-  .screen iframe{border-radius:13px}
-  .clip{grid-template-columns:96px minmax(0,1fr)}
-}
 @media(prefers-reduced-motion:reduce){.eyes{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>KUMAME</h1>
-      <p>คลิปเล่นเกมกับเพื่อน เลือกแล้วดูได้เลย</p>
-    </div>
-    <a class="drive" id="drive" target="_blank" rel="noopener">เปิดโฟลเดอร์ใน Drive</a>
-  </header>
-
-  <section class="notice" aria-label="ประกาศ">
-    <span class="horn" aria-hidden="true">📢</span>
-    <p>คลิปบันทึกจากในเกม ภาพลื่นกว่าอัดจอสดๆ แต่อาจมีป้ายบันทึกบังนิดๆ หน่อยๆ</p>
-  </section>
-
-  <main class="stage" id="stage">
-    <section class="den" aria-label="เครื่องเล่น">
-      <svg class="bear" viewBox="0 0 210 140" aria-hidden="true">
-        <circle cx="42" cy="36" r="27" fill="#8a5a35"/><circle cx="168" cy="36" r="27" fill="#8a5a35"/>
-        <circle cx="42" cy="37" r="14" fill="#d9a870"/><circle cx="168" cy="37" r="14" fill="#d9a870"/>
-        <ellipse cx="105" cy="98" rx="87" ry="82" fill="#8a5a35"/>
-        <g class="eyes" fill="#3a2112"><circle cx="70" cy="80" r="8"/><circle cx="140" cy="80" r="8"/></g>
-        <circle cx="73" cy="77" r="2.5" fill="#fffaea"/><circle cx="143" cy="77" r="2.5" fill="#fffaea"/>
-        <ellipse cx="48" cy="99" rx="12" ry="7" fill="#f3bd4a" opacity=".65"/><ellipse cx="162" cy="99" rx="12" ry="7" fill="#f3bd4a" opacity=".65"/>
-        <ellipse cx="105" cy="104" rx="31" ry="24" fill="#fff0b8"/>
-        <ellipse cx="105" cy="92" rx="10" ry="7" fill="#3a2112"/>
-        <path d="M105 98v6M94 103q5.500 7 11 1q5.500 6 11-1" fill="none" stroke="#3a2112" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <svg class="paws" viewBox="0 0 290 44" aria-hidden="true">
-        <g fill="#8a5a35"><rect x="2" y="2" width="58" height="38" rx="19"/><rect x="230" y="2" width="58" height="38" rx="19"/></g>
-        <g stroke="#5c3820" stroke-width="3" stroke-linecap="round"><path d="M22 26v9M40 26v9M250 26v9M268 26v9"/></g>
-      </svg>
-      <div class="screen">
-        <iframe id="player" title="เครื่องเล่นคลิป" allow="autoplay; fullscreen" allowfullscreen></iframe>
-      </div>
-      <div id="hint">
-      <p class="tip">ภาพไม่ชัด? กดเล่นแล้วกด ⚙️ ในคลิป เลือกความชัดสูงสุดได้เลย ถ้ากระตุกให้ลดลงมา</p>
-      <div class="dl">
-        <a class="btn" id="get" target="_blank" rel="noopener">ดาวน์โหลด</a>
-        <p>ดาวน์โหลดไปตัดต่อได้เลย ได้ไฟล์ต้นฉบับชัดเต็ม ถ้า Drive ขึ้นหน้าเตือนไฟล์ใหญ่ ให้กด “Download anyway”</p>
-      </div>
-      </div>
-      <div class="now" id="now">
-        <h2 id="title" aria-live="polite"></h2>
-        <div class="ctrl">
-          <button class="btn plain" id="prev">ก่อนหน้า</button>
-          <button class="btn plain" id="next">ถัดไป</button>
-          <button class="btn plain" id="random">สุ่มคลิป</button>
-        </div>
-      </div>
-    </section>
-
-    <aside class="list" id="list" aria-label="รายการคลิป">
-      <h2 id="count"></h2>
-      <input id="search" type="search" placeholder="ค้นหาชื่อคลิป" aria-label="ค้นหาชื่อคลิป">
-      <ul id="items"></ul>
-    </aside>
-  </main>
-</div>
-
-<script>
-/* ===== รายการคลิป =====
-   รัน update-clips.ps1 เพื่อดึงรายการล่าสุดจาก Drive หรือเพิ่มเอง: { id: "ไอดีไฟล์ใน Drive", title: "ชื่อคลิป", size: "ขนาดไฟล์" }
-   ไอดีคือส่วนที่อยู่ระหว่าง /file/d/ กับ /view ในลิงก์แชร์
-   ถ้ายังไม่มีรายการ หน้าเว็บจะแสดงโฟลเดอร์ Drive แทน */
-let CLIPS = [
-  { id: "1tI_QNbrHXU8GIrgK0hHO1_Mvx9_ODEko", title: "Audition 2026-12-27 00-28-24", size: "280 MB" },
-  { id: "1o4vtU3_petEquLlbm69WmfgCQ-pC2S6j", title: "Audition 2026-12-27 00-32-19", size: "449 MB" },
-  { id: "1afUYnHkYFT7ibOlynoHm3IBJI2GMVB2o", title: "Audition 2026-12-27 00-38-48", size: "351 MB" },
-  { id: "1cWqyYpy2fl_5tS22qtvrou4RTsrQvusP", title: "Audition 2026-12-27 00-43-18", size: "420 MB" },
-  { id: "1IYbiXoum8dAIddRFVCTCA6JgwKHIB9f5", title: "Audition 2026-12-27 00-48-28", size: "342 MB" },
-  { id: "1jJWBMsGMZ2vzyy13JIrNy8Ch2KY-R0Ay", title: "Audition 2026-12-27 00-52-43", size: "369 MB" },
-  { id: "14zH8xjpghOyefI3oykpVUetdFBkwah0n", title: "Audition 2026-12-27 00-58-07", size: "417 MB" },
-];
-const ROOT = "1jg026Zav5HKJRgkY6zGQE1i2dEOZTIJ4";
-
-const $ = id => document.getElementById(id);
-let current = null;
-
-// "Audition 2026-12-26 23-09-00" -> "Audition 26 ธ.ค. 2026 เวลา 23:09"
-const pretty = t => t.replace(/(\d{4})-(\d\d)-(\d\d)[ _](\d\d)-(\d\d)-\d\d/, (_, y, m, d, h, min) =>
-  `${+d} ${["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][m - 1]} ${y} เวลา ${h}:${min}`);
-
-const download = c => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(c.id)}`;
-
-const visible = () => {
-  const q = $("search").value.trim().toLowerCase();
-  return CLIPS.filter(c => (c.title + " " + pretty(c.title)).toLowerCase().includes(q));
-};
-
-function renderList() {
-  const clips = visible();
-  $("items").replaceChildren(...clips.map(c => {
-    const li = document.createElement("li"), b = document.createElement("button");
-    b.className = "clip";
-    b.dataset.id = c.id;
-    b.setAttribute("aria-current", c === current);
-    b.innerHTML = '<span class="thumb"><img alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><span class="name"></span><span class="kind"></span></span>';
-    const img = b.querySelector("img");
-    img.onerror = () => img.remove();
-    img.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(c.id)}&sz=w400`;
-    b.querySelector(".name").textContent = pretty(c.title);
-    b.querySelector(".kind").textContent = c.size || "";
-    b.onclick = () => play(c, true);
-    const a = document.createElement("a");
-    a.className = "get";
-    a.href = download(c);
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.title = "ดาวน์โหลด";
-    a.setAttribute("aria-label", "ดาวน์โหลด " + pretty(c.title));
-    a.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>';
-    li.className = "row";
-    li.append(b, a);
-    return li;
-  }));
-  if (!clips.length) {
-    const li = document.createElement("li");
-    li.className = "none";
-    li.textContent = "ไม่เจอคลิปนี้ ลองคำอื่นดู";
-    $("items").append(li);
-  }
-}
-
-function play(clip, scroll) {
-  current = clip;
-  $("player").src = `https://drive.google.com/file/d/${encodeURIComponent(clip.id)}/preview`;
-  // ปรับกรอบตามสัดส่วนจริงของคลิป โดยดูจากภาพตัวอย่าง
-  const probe = new Image();
-  probe.referrerPolicy = "no-referrer";
-  probe.onload = () => { if (current === clip) $("player").style.aspectRatio = `${probe.naturalWidth}/${probe.naturalHeight}`; };
-  probe.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(clip.id)}&sz=w400`;
-  $("title").textContent = pretty(clip.title);
-  $("get").href = download(clip);
-  $("get").textContent = clip.size ? `ดาวน์โหลด ${clip.size}` : "ดาวน์โหลด";
-  history.replaceState(null, "", "#" + clip.id);
-  document.querySelectorAll(".clip").forEach(b => b.setAttribute("aria-current", b.dataset.id === clip.id));
-  if (scroll && matchMedia("(max-width:960px)").matches) $("stage").scrollIntoView();
-}
-
-function step(d) {
-  const clips = visible();
-  if (!clips.length) return;
-  const i = clips.indexOf(current);
-  play(i < 0 ? clips[0] : clips[(i + d + clips.length) % clips.length]);
-}
-
-function start() {
-  const has = CLIPS.length > 0;
-  $("stage").classList.toggle("solo", !has);
-  $("list").hidden = $("now").hidden = $("hint").hidden = !has;
-  if (!has) {
-    $("player").src = `https://drive.google.com/embeddedfolderview?id=${ROOT}#grid`;
-    return;
-  }
-  $("count").textContent = `คลิปทั้งหมด ${CLIPS.length}`;
-  renderList();
-  play(CLIPS.find(c => c.id === location.hash.slice(1)) || CLIPS[0]);
-}
-
-$("drive").href = `https://drive.google.com/drive/folders/${ROOT}`;
-$("search").oninput = renderList;
-$("prev").onclick = () => step(-1);
-$("next").onclick = () => step(1);
-$("random").onclick = () => {
-  const pool = visible().filter(c => c !== current);
-  if (pool.length) play(pool[Math.floor(Math.random() * pool.length)]);
-};
-start();
-</script>
+<svg viewBox="8 4 194 180" role="img" aria-label="หมีสีน้ำตาล">
+  <g fill="#8a5a35"><circle cx="42" cy="36" r="27"/><circle cx="168" cy="36" r="27"/></g>
+  <g fill="#d9a870"><circle cx="42" cy="37" r="14"/><circle cx="168" cy="37" r="14"/></g>
+  <ellipse cx="105" cy="98" rx="87" ry="82" fill="#8a5a35"/>
+  <g class="eyes"><g fill="#3a2112"><circle cx="70" cy="80" r="8"/><circle cx="140" cy="80" r="8"/></g>
+  <g fill="#fffaea"><circle cx="73" cy="77" r="2.5"/><circle cx="143" cy="77" r="2.5"/></g></g>
+  <g fill="#f3bd4a" opacity=".65"><ellipse cx="48" cy="99" rx="12" ry="7"/><ellipse cx="162" cy="99" rx="12" ry="7"/></g>
+  <ellipse cx="105" cy="104" rx="31" ry="24" fill="#fff0b8"/>
+  <ellipse cx="105" cy="92" rx="10" ry="7" fill="#3a2112"/>
+  <path d="M105 98v6M94 103q5.500 7 11 1q5.500 6 11-1" fill="none" stroke="#3a2112" stroke-width="3" stroke-linecap="round"/>
+</svg>
 </body>
 </html>
