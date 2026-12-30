@@ -4,17 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KUMAME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&display=swap" rel="stylesheet">
 <style>
 html,body{height:100%;margin:0}
-body{display:grid;place-items:center;background:#fff0b8}
-svg{width:min(70vw,60vh,420px);height:auto;display:block}
+body{display:grid;place-content:center;justify-items:center;gap:32px;background:#fff0b8}
+a{display:flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;background:#f3bd4a;color:#3a2112;font:700 1.25rem/1.4 "Mali","Leelawadee UI",sans-serif;text-decoration:none}
+a:hover{background:#ffcf66}
+a:focus-visible{outline:3px solid #5c3820;outline-offset:4px}
+a svg{width:30px;flex:none}
+.bear{width:min(70vw,55vh,420px);height:auto;display:block}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
 @media(prefers-reduced-motion:reduce){.eyes{animation:none}}
 </style>
 </head>
 <body>
-<svg viewBox="8 4 194 180" role="img" aria-label="หมีสีน้ำตาล">
+<svg class="bear" viewBox="8 4 194 180" role="img" aria-label="หมีสีน้ำตาล">
   <g fill="#8a5a35"><circle cx="42" cy="36" r="27"/><circle cx="168" cy="36" r="27"/></g>
   <g fill="#d9a870"><circle cx="42" cy="37" r="14"/><circle cx="168" cy="37" r="14"/></g>
   <ellipse cx="105" cy="98" rx="87" ry="82" fill="#8a5a35"/>
@@ -25,5 +32,9 @@ svg{width:min(70vw,60vh,420px);height:auto;display:block}
   <ellipse cx="105" cy="92" rx="10" ry="7" fill="#3a2112"/>
   <path d="M105 98v6M94 103q5.500 7 11 1q5.500 6 11-1" fill="none" stroke="#3a2112" stroke-width="3" stroke-linecap="round"/>
 </svg>
+<a href="giftplay/">
+  <svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#5c3820" stroke-width="2.5"><path d="M15 9C9 9 7 2.500 11 2.500S15 9 15 9s0-6.500 4-6.500S21 9 15 9"/></g><path fill="#8a5a35" d="M4 15h22v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><rect x="2" y="9" width="26" height="7" rx="2" fill="#5c3820"/><path fill="#fff0b8" d="M13 9h4v19h-4z"/></svg>
+  กล่องของขวัญปริศนา??
+</a>
 </body>
 </html>
