@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GiftPlay กล่องของขวัญตั้งเวลา</title>
-<meta name="description" content="ทำกล่องของขวัญตั้งเวลาเปิด เลือกธีม เลือกกล่อง ใส่ของข้างใน แล้วส่งให้เพื่อน">
+<meta name="description" content="ทำกล่องของขวัญตั้งเวลาเปิด เลือกธีม เลือกกล่อง ใส่ของข้างใน แล้วส่งให้เพื่อน | Make a timed gift box, put gifts inside and send it to a friend">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Mali:wght@600;700&display=swap" rel="stylesheet">
@@ -144,7 +144,12 @@ dialog p{margin:10px 0 0}
 dialog .row{margin-top:18px}
 dialog .btn:not(.go){background:var(--butter)}
 .link{border:0;background:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px;font-weight:600;color:var(--bark)}
-.foot{margin:0 0 16px;border:0;border-radius:999px;background:#fffaea;color:#3a2112;padding:6px 16px;font-size:.875rem;min-height:36px}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px;font-size:.875rem}
+.foot>button{border:0;border-radius:999px;background:#fffaea;color:#3a2112;padding:6px 16px;min-height:44px}
+.langs{display:inline-flex;border-radius:999px;background:#fffaea;padding:4px}
+.langs button{border:0;border-radius:999px;background:none;color:#3a2112;padding:4px 12px;min-height:36px;font-weight:600;font-size:.875rem}
+.langs [aria-pressed=true]{background:#5c3820;color:#fffaea}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .done{margin-top:20px;background:var(--cream);border-radius:22px;padding:18px 20px}
 .done .btn:not(.go){background:var(--butter)}
 .done h3{margin:24px 0 0;font:700 1.1rem/1.5 var(--head);color:var(--bark)}
@@ -167,7 +172,7 @@ dialog .btn:not(.go){background:var(--butter)}
 @media(max-width:480px){.form{padding-top:20px}.tabs button{font-size:.9375rem}
   #list li{grid-template-columns:52px minmax(0,1fr) auto;gap:8px;padding:8px}#list .pic,#list input.e{width:52px;height:52px}#list input.e{font-size:26px}
   #list .acts .btn{padding:8px;font-size:.9375rem}#list input[type=text]:not(.e){padding:8px 10px}
-  .picks:not(.modes){grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pick{padding:8px 6px;font-size:.9375rem}.sw{height:40px}}
+  .picks:not(.modes){grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pick{padding:8px 6px;font-size:.9375rem}.sw{height:40px}:lang(en) .picks:not(.modes) .pick{padding-inline:4px;font-size:.8125rem}}
 @media(max-width:900px){.nav{position:sticky;bottom:0;z-index:5;margin-inline:-8px;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--butter)}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -198,7 +203,7 @@ dialog .btn:not(.go){background:var(--butter)}
 </dialog>
 <main id="maker" hidden>
   <form class="form" id="form" novalidate>
-    <h1>GiftPlay</h1>
+    <div class="head"><h1>GiftPlay</h1><div id="langs"></div></div>
     <p>ทำกล่องของขวัญให้เพื่อน ใส่ของ ตั้งเวลา แล้วส่งให้เพื่อน กล่องจะเปิดไม่ได้จนกว่าจะถึงเวลา</p>
 
     <div class="tabs" role="tablist" aria-label="ขั้นตอนทำกล่อง"><button type="button" role="tab" id="t0" aria-controls="p0">ของ</button><button type="button" role="tab" id="t1" aria-controls="p1">เวลา</button><button type="button" role="tab" id="t2" aria-controls="p2">ธีม</button><button type="button" role="tab" id="t3" aria-controls="p3">กติกา</button><button type="button" role="tab" id="t4" aria-controls="p4">ข้อความ</button><button type="button" role="tab" id="t5" aria-controls="p5">ส่ง</button></div>
@@ -314,6 +319,239 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+/* ===== ภาษา: ไทยถ้าเครื่องเป็นไทย นอกนั้นอังกฤษ เลือกเองได้ด้วย ?lang= (ไม่จำลงเครื่อง) ===== */
+const EN={
+ "ข้อมูลและคุกกี้": "Data and cookies",
+ "เว็บนี้ไม่ใช้คุกกี้": "This site uses no cookies.",
+ "ไม่มีโฆษณา ไม่มีตัวติดตาม และไม่มีเซิร์ฟเวอร์เก็บของในกล่อง": "No ads, no trackers, and no server that stores what is in the box.",
+ "ตอนทำกล่อง": "When you make a box,",
+ "รูปและข้อความอยู่ในหน้านี้เท่านั้น ปิดหน้าแล้วหาย ของในกล่องถูกเข้ารหัสไว้ใน QR ลิงก์ หรือไฟล์ที่คุณส่งเอง ส่วนชื่อกล่อง ชื่องาน ชื่อคนส่ง และเวลา คนที่มีลิงก์เห็นได้ก่อนเปิด": "pictures and text stay on this page and are gone when you close it. The gifts are encrypted inside the QR, link or file that you send yourself. Anyone with the link can see the box name, event name, sender name and time before it opens.",
+ "ตอนเปิดกล่องแบบครั้งเดียว": "When you open a one-time box,",
+ "ถ้าคุณยินยอม จะจำในเบราว์เซอร์เครื่องนี้ (localStorage) ว่าเปิดกล่องไหนแล้ว สุ่มได้ชิ้นที่เท่าไหร่ และกล่องหมดอายุเมื่อไหร่ ข้อมูลนี้ไม่ถูกส่งไปไหน และจะถูกลบเมื่อเข้าเว็บนี้อีกครั้งหลังกล่องหมดอายุ กล่องที่เปิดกี่ครั้งก็ได้ไม่เก็บอะไรเลย": "and only if you agree, this browser remembers (in localStorage) which box you opened, which gift you drew and when the box expires. This is not sent anywhere, and it is deleted the next time you visit after the box expires. Boxes that can be opened any number of times store nothing.",
+ "บริการที่เรียกใช้": "Services used:",
+ "GitHub Pages สำหรับเปิดเว็บ, Google Fonts สำหรับตัวหนังสือ และ drand (รวม Cloudflare) สำหรับกุญแจตามเวลา บริการเหล่านี้เห็นเลข IP ของคุณตามปกติของการเปิดเว็บ แต่ไม่เห็นของในกล่อง": "GitHub Pages for the site, Google Fonts for the lettering, and drand (including Cloudflare) for the timed key. They see your IP address, as with any website, but not what is in the box.",
+ "ลบข้อมูลที่จำไว้ในเครื่องนี้": "Delete what this device remembers",
+ "ลบแล้ว": "Deleted",
+ "ปิด": "Close",
+ "ยังมีช่องที่ไม่ได้แก้": "Some fields are not edited yet",
+ "ส่งแบบนี้ก็ได้ แต่ส่งแล้วแก้ไม่ได้นะ": "You can send it like this, but it can't be changed afterwards.",
+ "กลับไปแก้": "Go back and edit",
+ "ส่งแบบนี้เลย": "Send as it is",
+ "กล่องนี้เปิดได้ครั้งเดียว": "This box opens only once",
+ "ขอจำไว้ในเบราว์เซอร์เครื่องนี้ว่าคุณเปิดแล้วและได้อะไร ไม่ใช่คุกกี้ ไม่ส่งไปไหน ถ้าไม่ยินยอม กล่องนี้จะยังไม่เปิด": "May this browser remember that you opened it and what you got? It is not a cookie and is not sent anywhere. If you don't agree, the box stays closed.",
+ "ยินยอมและเปิดกล่อง": "Agree and open",
+ "ไม่ยินยอม": "Don't agree",
+ "อ่านเพิ่ม": "Read more",
+ "ทำกล่องของขวัญให้เพื่อน ใส่ของ ตั้งเวลา แล้วส่งให้เพื่อน กล่องจะเปิดไม่ได้จนกว่าจะถึงเวลา": "Make a gift box for a friend. Put gifts in, set a time and send it. It can't be opened until then.",
+ "ภาษา": "Language",
+ "ขั้นตอนทำกล่อง": "Steps to make a box",
+ "ของ": "Gifts",
+ "เวลา": "Time",
+ "ธีม": "Theme",
+ "กติกา": "Rules",
+ "ข้อความ": "Text",
+ "ส่ง": "Send",
+ "ของข้างใน": "What's inside",
+ "เพิ่มของขวัญ": "Add a gift",
+ "ใส่อีโมจิหรือรูปก็ได้ สูงสุด 8 ชิ้น รูปจะฝังไปในสิ่งที่ส่ง เพื่อนเปิดแล้วเห็นรูปแน่นอน (อีโมจิเหมาะกับ QR ที่สุด) ไม่มีการเก็บบนเซิร์ฟเวอร์ ปิดหน้านี้ก่อนสร้างกล่อง ของที่ใส่ไว้จะหาย": "Use emoji or pictures, up to 8 gifts. Pictures travel inside what you send, so your friend will see them (emoji work best with QR). Nothing is kept on a server. If you close this page before making the box, your gifts are lost.",
+ "เปิดได้เมื่อไหร่": "When can it open?",
+ "วันและเวลาที่เปิดได้": "Opening date and time",
+ "พอเพื่อนเข้าลิงก์ จะนับถอยหลัง 10 วินาทีแล้วเปิดได้เลย ถ้าอยากตั้งเวลา เลือกวันที่หรือปุ่มอื่นได้": "When your friend opens the link, it counts down 10 seconds and can then be opened. To set a time instead, pick a date or another button.",
+ "ลิงก์หมดอายุเมื่อไหร่": "When does the link expire?",
+ "1 วัน": "1 day",
+ "3 วัน": "3 days",
+ "7 วัน": "7 days",
+ "นับจากเวลาที่เปิดกล่องได้ สูงสุด 7 วัน หลังจากนั้นลิงก์และไฟล์จะเปิดไม่ได้": "Counted from the opening time, 7 days at most. After that the link and file no longer open.",
+ "สีของงาน": "Event color",
+ "เอฟเฟกต์ตอนเปิด": "Opening effect",
+ "กล่อง": "Box",
+ "เปิดแล้วได้อะไร": "What do they get?",
+ "ได้ทุกชิ้น": "Every gift",
+ "ของออกมาหมดกล่อง": "Everything comes out",
+ "สุ่มได้ 1 ชิ้น": "One at random",
+ "แต่ละคนลุ้นกันเอง": "Everyone tries their luck",
+ "เปิดได้กี่ครั้ง": "How many times can it open?",
+ "ครั้งเดียว": "Once",
+ "สุ่มแล้วสุ่มใหม่ไม่ได้": "No second draw",
+ "กี่ครั้งก็ได้": "Any number",
+ "เปิดเล่นซ้ำได้เรื่อยๆ": "Open it again and again",
+ "แบบครั้งเดียวจะจำแยกตามเครื่อง ถ้าเพื่อนเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์ จะเปิดใหม่ได้": "“Once” is remembered on each device. A friend who switches device or clears browser data can open it again.",
+ "ชื่องาน เช่น ปาร์ตี้เรียนจบ": "Event name, such as Graduation party",
+ "ชื่อกล่อง เห็นก่อนเปิด": "Box name, seen before opening",
+ "อย่าเพิ่งปลุกกล่องนะ": "Shh, the box is asleep",
+ "ข้อความตอนเปิด ซ่อนไว้จนถึงเวลา": "Opening message, hidden until then",
+ "คำอวยพรหลังเปิดกล่อง ซ่อนไว้จนถึงเวลา": "Wish shown after opening, hidden until then",
+ "ขอให้มีความสุขมากๆ นะ": "Wishing you lots of happiness",
+ "จากใคร ไม่ใส่ก็ได้": "From (optional)",
+ "เช็กก่อนส่ง": "Check before sending",
+ "ปิดกล่องพร้อมส่ง": "Close the box and send",
+ "กล่องพร้อมส่งแล้ว": "Your box is ready to send",
+ "การ์ด QR ของกล่อง": "QR card for the box",
+ "บันทึกรูป QR": "Save QR image",
+ "แชร์รูป": "Share image",
+ "ส่งรูปนี้ให้เพื่อนสแกนได้เลย ถ้าเพื่อนได้รูปในมือถือเครื่องเดียวกัน ให้ใช้สแกน QR จากอัลบั้มใน LINE หรือกดค้างที่ QR ในแอปรูปภาพ ส่งแบบรูปคมชัดจะสแกนง่ายกว่า": "Send this image for your friend to scan. If they get it on the same phone, they can scan it from the album in LINE, or press and hold the QR in their photo app. It scans more easily when sent in full quality.",
+ "หรือส่งเป็นลิงก์": "Or send a link",
+ "ลิงก์กล่องของขวัญ": "Gift box link",
+ "คัดลอกลิงก์": "Copy link",
+ "บันทึกเป็นไฟล์": "Save as file",
+ "ไฟล์จะเก็บรูปชัดที่สุด เปิดด้วยเบราว์เซอร์บนคอมได้เลย กล่องที่ส่งไปแล้วแก้ไม่ได้ ถ้าแก้อะไรต้องสร้างใหม่": "The file keeps pictures sharpest and opens in a computer browser. A box you have sent can't be edited. If you change anything, make a new one.",
+ "ย้อนกลับ": "Back",
+ "ดูตัวอย่าง": "Preview",
+ "ถัดไป": "Next",
+ "ตัวอย่างกล่อง": "Box preview",
+ "ปีใหม่": "New Year",
+ "สวัสดีปีใหม่": "Happy New Year",
+ "คริสต์มาส": "Christmas",
+ "เมอร์รี่คริสต์มาส": "Merry Christmas",
+ "วาเลนไทน์": "Valentine's",
+ "รักนะ": "Love you",
+ "ตรุษจีน": "Lunar New Year",
+ "ซินเจียยู่อี่ ซินนี้ฮวดไช้": "Happy Lunar New Year",
+ "สงกรานต์": "Songkran",
+ "สุขสันต์วันสงกรานต์": "Happy Songkran",
+ "วันเกิด": "Birthday",
+ "สุขสันต์วันเกิด": "Happy birthday",
+ "ฮาโลวีน": "Halloween",
+ "หลอกหรือเลี้ยง": "Trick or treat",
+ "งานของเราเอง": "Your own event",
+ "ยินดีด้วยนะ": "Congratulations",
+ "พลุ": "Fireworks",
+ "กระดาษสี": "Confetti",
+ "หัวใจลอย": "Floating hearts",
+ "หิมะตก": "Snow",
+ "น้ำกระจาย": "Water splash",
+ "ค้างคาว": "Bats",
+ "เหรียญทอง": "Gold coins",
+ "น้ำเงิน": "Blue",
+ "ม่วง": "Purple",
+ "ชมพู": "Pink",
+ "แดง": "Red",
+ "ส้ม": "Orange",
+ "เขียว": "Green",
+ "เทา": "Gray",
+ "หมี": "Bear",
+ "แมว": "Cat",
+ "กระต่าย": "Rabbit",
+ "คลาสสิก": "Classic",
+ "ซองอั่งเปา": "Red envelope",
+ "ขอนอนต่ออีกนิดนะ": "Let me sleep a little longer",
+ "ยังไม่ถึงเวลาเลย": "It's not time yet",
+ "แอบเขย่าก็ไม่บอกหรอก": "Shaking me won't make me tell",
+ "เปลี่ยนนาฬิกาเครื่องก็เปิดไม่ได้นะ": "Changing your clock won't open me",
+ "แฮกก็ไม่ได้ด้วย 5555": "Hacking won't work either, haha",
+ "สุ่มอีกครั้ง": "Draw again",
+ "ยังเปิดไม่ได้": "Not yet",
+ "เวลาที่เหลือ": "Time left",
+ "วัน": "days",
+ "ชั่วโมง": "hours",
+ "นาที": "minutes",
+ "วินาที": "seconds",
+ "กล่องจาก {0} ": "Box from {0}. ",
+ "เปิดได้ {0}": "Opens {0}",
+ "จาก {0}": "From {0}",
+ "ถึงเวลาแล้ว": "It's time",
+ "กำลังไขกุญแจ": "Unlocking",
+ "กล่องตื่นแล้ว": "The box is awake",
+ "กดที่กล่องเพื่อเปิดของขวัญ": "Tap the box to open your gift",
+ "เปิดกล่อง": "Open the box",
+ "ของขวัญจาก {0}": "A gift from {0}",
+ "ของขวัญ": "Gift",
+ "ลิงก์มาไม่ครบ": "This link is incomplete",
+ "แอปแชตอาจตัดลิงก์ ลองขอลิงก์หรือไฟล์ใหม่จากคนส่งนะ": "The chat app may have cut it short. Ask the sender for a new link or the file.",
+ "กล่องของขวัญ": "Gift box",
+ "กล่องนี้หมดอายุแล้ว": "This box has expired",
+ "เปิดได้ถึง {0} ลองขอกล่องใหม่จากคนส่งนะ": "It could be opened until {0}. Ask the sender for a new box.",
+ "หมดอายุ": "Expired",
+ "ลิงก์หมดอายุ": "Expires",
+ "กล่องนี้เปิดไปแล้ว นี่คือของที่ได้": "You already opened this box. Here is what you got.",
+ "ยังไม่ได้เปิด เปลี่ยนใจเมื่อไหร่ก็กดกล่องได้เลย": "Still closed. Tap the box if you change your mind.",
+ "ยังไขกุญแจไม่ได้ ลองเช็กอินเทอร์เน็ตดูนะ กำลังลองใหม่ให้เรื่อยๆ": "Can't unlock it yet. Check your internet connection. Still trying.",
+ "กล่องนี้เสียหาย เปิดไม่ได้ ลองขอลิงก์ใหม่จากคนส่งนะ": "This box is damaged and can't be opened. Ask the sender for a new link.",
+ "เปิดไม่ได้": "Can't open",
+ "อีกแป๊บเดียวจะเปิดได้แล้ว": "Ready to open in a moment",
+ "สแกนแล้วเปิดได้เลย": "Scan to open now",
+ "เค้กหนึ่งชิ้น": "A slice of cake",
+ "พิซซ่าหนึ่งถาด": "A whole pizza",
+ "ตุ๊กตาหมี": "A teddy bear",
+ "อีก 5 นาที": "In 5 minutes",
+ "เที่ยงคืนนี้": "Midnight tonight",
+ "ทันที นับ 10 วิ": "Now, 10 s countdown",
+ "ลองเปิดดู": "Try opening it",
+ "นับ 10 วินาทีแล้วเปิดได้เลย": "Opens after a 10 second countdown",
+ "ใส่ของก่อนนะ": "Put a gift in first",
+ "ปิดกล่อง": "Close the box",
+ "อีโมจิชิ้นที่ {0}": "Emoji for gift {0}",
+ "ชื่อของขวัญ": "Gift name",
+ "ชื่อของขวัญชิ้นที่ {0}": "Name of gift {0}",
+ "ใช้อีโมจิ": "Emoji",
+ "ใส่รูป": "Photo",
+ "ใส่รูปชิ้นที่ {0}": "Add a picture for gift {0}",
+ "เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG": "Can't open this picture. Try a JPG or PNG file.",
+ "ลบ": "Remove",
+ "ลบชิ้นที่ {0}": "Remove gift {0}",
+ "ของตัวอย่าง {0} ชิ้นยังไม่ได้แก้: {1}": "Sample gifts not edited ({0}): {1}",
+ "ของขวัญ {0} ชิ้นยังไม่มีชื่อ": "Gifts without a name: {0}",
+ "เวลาเปิดยังไม่ได้เลือก": "No opening time chosen",
+ "ธีมและกล่องยังไม่ได้ดู": "Theme and box not checked",
+ "กติกายังไม่ได้ดู": "Rules not checked",
+ "ชื่อกล่องยังว่าง จะใช้ “{0}”": "Box name is empty. It will say “{0}”",
+ "ข้อความตอนเปิดยังว่าง จะใช้ “{0}”": "Opening message is empty. It will say “{0}”",
+ "คำอวยพรยังว่าง": "Wish is empty",
+ "ยังไม่ได้ใส่ว่าจากใคร": "No sender name",
+ "ยังไม่ได้แก้ {0} จุด": "Not edited yet: {0}",
+ "แก้": "Edit",
+ "แก้ {0}": "Edit: {0}",
+ "{0} ยังมีช่องที่ไม่ได้แก้": "{0}, has fields not edited yet",
+ "{0} ชิ้น": "Gifts: {0}",
+ "ยังไม่ได้ใส่": "Nothing yet",
+ "เปิดได้": "Opens",
+ "ทันที นับ 10 วินาที": "Right away, after 10 seconds",
+ "ยังไม่ได้เลือก": "Not chosen",
+ "หน้าตา": "Look",
+ "ธีม{0} กล่อง{1}": "{0} theme, {1} box",
+ "ธีม{0} {1}": "{0} theme, {1}",
+ "เปิดได้ครั้งเดียว": "opens once",
+ "เปิดได้กี่ครั้งก็ได้": "opens any number of times",
+ "{0} {1}": "{0}, {1}",
+ "ใส่ของขวัญอย่างน้อย 1 ชิ้นก่อนนะ": "Put in at least one gift first",
+ "เวลาเปิดต้องเป็นอนาคต ลองเลื่อนออกไปอีกหน่อย": "The opening time must be in the future. Move it a little later.",
+ "กำลังปิดกล่อง": "Closing the box",
+ "รูปของขวัญใน QR ถูกย่อเล็กมากจึงไม่ค่อยชัด ถ้าอยากให้ชัดส่งเป็นลิงก์หรือไฟล์แทน": "Pictures in the QR are shrunk a lot, so they look blurry. For sharper ones, send the link or file.",
+ "รูปในกล่องนี้ใหญ่เกินกว่าจะใส่ QR ได้ ลองใช้อีโมจิแทนรูป หรือใส่รูปน้อยลง หรือส่งเป็นลิงก์หรือไฟล์": "The pictures are too big for a QR. Try emoji or fewer pictures, or send the link or file.",
+ "ข้อความในกล่องนี้ใหญ่เกินกว่าจะใส่ QR ได้ ลองเขียนให้สั้นลง หรือส่งเป็นลิงก์หรือไฟล์": "The text is too long for a QR. Try writing less, or send the link or file.",
+ "ลิงก์สั้น ส่งในแชตได้เลย": "Short link, ready to send in a chat",
+ "ลิงก์ยาว {0} ตัวอักษร เพราะมีรูปอยู่ข้างใน Discord ส่งไม่ได้ แอปอื่นลองส่งให้ตัวเองเปิดดูก่อน ถ้าลิงก์ขาดให้ส่งเป็นไฟล์แทน": "The link is {0} characters long because it holds pictures. Discord can't send it. In other apps, send it to yourself first. If it gets cut, send the file.",
+ "ลิงก์ยาว {0} ตัวอักษร เพราะข้อความเยอะ Discord ส่งไม่ได้ แอปอื่นลองส่งให้ตัวเองเปิดดูก่อน ถ้าลิงก์ขาดให้ส่งเป็นไฟล์แทน": "The link is {0} characters long because there is a lot of text. Discord can't send it. In other apps, send it to yourself first. If it gets cut, send the file.",
+ "ใช้ได้ถึง {0}": "Works until {0}",
+ "มีการแก้ข้อมูลระหว่างปิดกล่อง กดอีกครั้งนะ": "Something changed while the box was closing. Press again.",
+ "ปิดกล่องไม่สำเร็จ ลองใหม่อีกครั้ง": "Couldn't close the box. Try again.",
+ "คัดลอกแล้ว": "Copied",
+ "กดค้างที่ลิงก์เพื่อคัดลอก": "Press and hold the link to copy",
+ "GiftPlay กล่องของขวัญตั้งเวลา": "GiftPlay timed gift boxes"
+};
+const asked=new URLSearchParams(location.search).get('lang');
+let lang,LOCALE;
+const setLang=l=>{lang=l;LOCALE=l==='th'?'th-TH':/^en/i.test(navigator.language)?navigator.language:'en-GB';document.documentElement.lang=l};
+setLang(asked==='th'||asked==='en'?asked:/^th\b/i.test(navigator.language||'')?'th':'en');
+const fill=(s,a)=>s.replace(/\{(\d)\}/g,(m,i)=>i<a.length?a[i]:m);
+const T=(s,...a)=>fill(lang==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s,a.map(x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(EN,x)&&s==='{0} {1}'?T(x):x));
+// แปลข้อความที่อยู่ใน HTML ตรงๆ จำต้นฉบับไทยไว้เพื่อสลับกลับ
+const origin=new WeakMap();
+function translate(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for(let n;n=w.nextNode();){if(!origin.has(n))origin.set(n,n.data);const o=origin.get(n),k=o.trim();if(k&&EN[k]&&(n.data===o||n.data===o.replace(k,()=>EN[k])))n.data=o.replace(k,()=>T(k))}
+  for(const e of root.querySelectorAll('[aria-label],[placeholder],[title],[alt]')){
+    const m=origin.get(e)||{};origin.set(e,m);
+    for(const a of ['aria-label','placeholder','title','alt']){const v=e.getAttribute(a);if(v===null)continue;if(EN[v])m[a]=v;if(m[a]&&(v===m[a]||v===EN[m[a]]))e.setAttribute(a,T(m[a]))}
+  }
+}
+function langs(pick){
+  const d=make('div','langs');d.setAttribute('role','group');d.setAttribute('aria-label','ภาษา / Language');
+  for(const [l,n] of [['th','ไทย'],['en','English']]){const b=make('button',null,n);b.type='button';b.lang=l;b.setAttribute('aria-pressed',l===lang);b.onclick=()=>{if(l!==lang)pick(l)};d.append(b)}
+  return d;
+}
+const withLang=l=>{const u=new URL(location.href);u.searchParams.set('lang',l);return u.href};
+
 /* ===== ธีม: [พื้น, แท่น, ตัวหนังสือ, หัวข้อ] ก่อนเปิดและหลังเปิด ===== */
 const THEMES={
   newyear:{name:'ปีใหม่',fx:'fireworks',msg:'สวัสดีปีใหม่',a:['#fff0b8','#d9a870','#7a5337','#5c3820'],b:['#1f1020','#3a2130','#fff0b8','#ffd76b']},
@@ -342,7 +580,7 @@ const BOXES={
   angpao:{name:'ซองอั่งเปา',c:['#d92b1f','#b81f16','#e23a2c','#8f1510','#f7cf62','#f3bd4a','#c98a1c']}
 };
 // ข้อความของเว็บเอง เรียกว่า “ซอง” เมื่อเลือกอั่งเปา
-const call=(cfg,s)=>cfg.box==='angpao'?s.replace(/กล่อง/g,'ซอง'):s;
+const call=(cfg,s,...a)=>{s=T(s);if(cfg.box==='angpao')s=s.replace(/กล่อง/g,'ซอง').replace(/box/g,'envelope').replace(/Box/g,'Envelope');return fill(s,a)};
 const own=(o,k,d)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k)?k:d;
 
 function boxSvg(kind){
@@ -460,39 +698,40 @@ function paint(el,cfg,open){
   const t=look(cfg),[bg,floor,fg,title]=open?t.b:t.a;
   for(const [k,v] of Object.entries({bg,floor,fg,title,card:'#fffaea',cardfg:'#5c3820'})) el.style.setProperty('--'+k,v);
 }
-const thai=ms=>new Date(ms).toLocaleString('th-TH',{dateStyle:'long',timeStyle:'short'})+' น.';
+const thai=ms=>new Date(ms).toLocaleString(LOCALE,{dateStyle:'long',timeStyle:'short'})+(lang==='th'?T(' น.'):'');
+const who=cfg=>cfg.from?call(cfg,T('กล่องจาก {0} '),cfg.from):'';
 const ends=c=>c.open+c.days*864e5;
 const GRUMBLE=['ขอนอนต่ออีกนิดนะ','ยังไม่ถึงเวลาเลย','แอบเขย่าก็ไม่บอกหรอก','เปลี่ยนนาฬิกาเครื่องก็เปิดไม่ได้นะ','แฮกก็ไม่ได้ด้วย 5555'];
 
 function stage(host,cfg){
   const el=make('div','stage'),cv=make('canvas','sky'),inn=make('div','in'),top=make('div','top');
-  const head=make('h2',null,cfg.title||call(cfg,'อย่าเพิ่งปลุกกล่องนะ')),sub=make('p'),clock=make('div','clock'),gifts=make('ul','gifts'),say=make('p','say'),wish=make('p','wish'),again=make('button','again','สุ่มอีกครั้ง');
-  const box=make('button','box'),label=make('span','pill','ยังเปิดไม่ได้');
-  clock.setAttribute('role','timer');clock.setAttribute('aria-label','เวลาที่เหลือ');say.setAttribute('role','status');box.type=again.type='button';
-  const nums=['วัน','ชั่วโมง','นาที','วินาที'].map(n=>{const d=make('div'),b=make('b',null,'–');d.append(b,n);clock.append(d);return b});
+  const head=make('h2',null,cfg.title||call(cfg,T('อย่าเพิ่งปลุกกล่องนะ'))),sub=make('p'),clock=make('div','clock'),gifts=make('ul','gifts'),say=make('p','say'),wish=make('p','wish'),again=make('button','again',T('สุ่มอีกครั้ง'));
+  const box=make('button','box'),label=make('span','pill',T('ยังเปิดไม่ได้'));
+  clock.setAttribute('role','timer');clock.setAttribute('aria-label',T('เวลาที่เหลือ'));say.setAttribute('role','status');box.type=again.type='button';
+  const nums=['วัน','ชั่วโมง','นาที','วินาที'].map(n=>{const d=make('div'),b=make('b',null,'–');d.append(b,T(n));clock.append(d);return b});
   box.innerHTML=boxSvg(cfg.box);box.append(label);
   gifts.hidden=again.hidden=wish.hidden=true;
   if(cfg.event) top.append(make('div','event',cfg.event));
   top.append(head,sub,clock,gifts,wish,again,say);inn.append(top,box);el.append(cv,inn);host.replaceChildren(el);
-  sub.textContent=`${cfg.from?`${call(cfg,'กล่อง')}จาก ${cfg.from} `:''}เปิดได้ ${thai(cfg.open)}`;
+  sub.textContent=`${who(cfg)}${T('เปิดได้ {0}',thai(cfg.open))}`;
   paint(el,cfg,false);
   let stop=()=>{},taps=0;
   const api={
     el,box,again,say,label,
     clock(left){[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].forEach((n,i)=>nums[i].textContent=i?String(n).padStart(2,'0'):n)},
-    grumble(){say.textContent=GRUMBLE[taps++%GRUMBLE.length];api.shake()},
+    grumble(){say.textContent=T(GRUMBLE[taps++%GRUMBLE.length]);api.shake()},
     shake(){el.classList.remove('no');void el.offsetWidth;el.classList.add('no')},
-    unlocking(){head.textContent='ถึงเวลาแล้ว';label.textContent='กำลังไขกุญแจ'},
-    ready(){el.classList.add('ready');clock.hidden=true;head.textContent=call(cfg,'กล่องตื่นแล้ว');sub.textContent=call(cfg,'กดที่กล่องเพื่อเปิดของขวัญ');say.textContent='';label.textContent=call(cfg,'เปิดกล่อง')},
+    unlocking(){head.textContent=T('ถึงเวลาแล้ว');label.textContent=T('กำลังไขกุญแจ')},
+    ready(){el.classList.add('ready');clock.hidden=true;head.textContent=call(cfg,T('กล่องตื่นแล้ว'));sub.textContent=call(cfg,T('กดที่กล่องเพื่อเปิดของขวัญ'));say.textContent='';label.textContent=call(cfg,T('เปิดกล่อง'))},
     open(items,msg,words){
       wish.textContent=words||'';wish.hidden=!words;
       stop();el.classList.remove('ready','no','open');void el.offsetWidth;el.classList.add('open');
       paint(el,cfg,true);box.disabled=true;clock.hidden=true;say.textContent='';
-      head.textContent=msg||look(cfg).msg;sub.textContent=cfg.from?`ของขวัญจาก ${cfg.from}`:'';
+      head.textContent=msg||T(look(cfg).msg);sub.textContent=cfg.from?T('ของขวัญจาก {0}',cfg.from):'';
       gifts.className='gifts'+(items.length===1?' one':'');
       gifts.replaceChildren(...items.map((g,i)=>{
         const li=make('li'),pic=make('div','pic');li.style.setProperty('--i',i);
-        if(g.i){const im=new Image();im.src=g.i;im.alt=g.n||'ของขวัญ';pic.append(im)}else pic.textContent=g.e||'🎁';
+        if(g.i){const im=new Image();im.src=g.i;im.alt=g.n||T('ของขวัญ');pic.append(im)}else pic.textContent=g.e||'🎁';
         li.append(pic);if(g.n)li.append(make('span',null,g.n));return li;
       }));
       gifts.hidden=false;
@@ -561,14 +800,15 @@ const STORE='giftbox:';
 const records=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(STORE))}catch{return[]}};
 async function viewer(code){
   $('view').hidden=false;
+  const foot=make('div','foot'),about=make('button',null,T('ข้อมูลและคุกกี้'));about.type='button';about.onclick=()=>$('info').showModal();foot.append(about,langs(l=>location.replace(withLang(l))));
   let box;
   try{box=unpack(code)}catch{
-    const s=stage($('view'),{title:'ลิงก์มาไม่ครบ',box:'bear',theme:'newyear',open:0});
-    s.el.querySelector('.clock').hidden=true;s.el.querySelector('p').textContent='แอปแชตอาจตัดลิงก์ ลองขอลิงก์หรือไฟล์ใหม่จากคนส่งนะ';return;
+    const s=stage($('view'),{title:T('ลิงก์มาไม่ครบ'),box:'bear',theme:'newyear',open:0});
+    s.el.querySelector('.clock').hidden=true;s.el.querySelector('p').textContent=T('แอปแชตอาจตัดลิงก์ ลองขอลิงก์หรือไฟล์ใหม่จากคนส่งนะ');s.box.after(foot);return;
   }
   const {cfg,sealed,zipped}=box,s=stage($('view'),cfg),key=STORE+cfg.id,once=cfg.times==='once';
-  document.title=cfg.title||'กล่องของขวัญ';
-  const foot=make('button','foot','ข้อมูลและคุกกี้');foot.type='button';foot.onclick=()=>$('info').showModal();s.box.after(foot);
+  document.title=cfg.title||T('กล่องของขวัญ');
+  s.box.after(foot);
   let got=null,trying=false,skew=0,timer,mem=null;
   const expired=()=>Date.now()+skew>ends(cfg);
   const saved=()=>{if(mem!==null)return mem;try{const v=localStorage.getItem(key);return v===null?null:v.split('|')[0]}catch{return null}};
@@ -576,7 +816,7 @@ async function viewer(code){
   const gone=()=>{
     clearInterval(timer);trying=true;got=null;s.stop();
     const f=stage($('view'),cfg);f.box.after(foot);f.el.querySelector('.clock').hidden=true;
-    f.el.querySelector('h2').textContent='กล่องนี้หมดอายุแล้ว';f.el.querySelector('.top p').textContent=`เปิดได้ถึง ${thai(ends(cfg))} ลองขอกล่องใหม่จากคนส่งนะ`;f.label.textContent='หมดอายุ';f.box.onclick=f.shake;
+    f.el.querySelector('h2').textContent=T('กล่องนี้หมดอายุแล้ว');f.el.querySelector('.top p').textContent=T('เปิดได้ถึง {0} ลองขอกล่องใหม่จากคนส่งนะ',thai(ends(cfg)));f.label.textContent=T('หมดอายุ');f.box.onclick=f.shake;
   };
   const reveal=()=>{
     if(expired()) return gone();
@@ -585,7 +825,7 @@ async function viewer(code){
     if(cfg.draw==='random'){n=Number(old);if(old===null||!got.g[n])n=Math.floor(Math.random()*got.g.length);items=[got.g[n]];s.again.hidden=once}
     if(once) keep(n);
     s.open(items,got.m,got.w);
-    if(once) s.say.textContent=call(cfg,old===null?'กล่องนี้เปิดได้ครั้งเดียว':'กล่องนี้เปิดไปแล้ว นี่คือของที่ได้');
+    if(once) s.say.textContent=call(cfg,old===null?T('กล่องนี้เปิดได้ครั้งเดียว'):T('กล่องนี้เปิดไปแล้ว นี่คือของที่ได้'));
   };
   s.box.onclick=()=>{
     if(!got) return trying?s.shake():s.grumble();
@@ -595,18 +835,18 @@ async function viewer(code){
   };
   s.again.onclick=reveal;
   $('yes').onclick=()=>{$('ask').close();reveal()};
-  $('no').onclick=()=>{$('ask').close();s.say.textContent='ยังไม่ได้เปิด เปลี่ยนใจเมื่อไหร่ก็กดกล่องได้เลย'};
+  $('no').onclick=()=>{$('ask').close();s.say.textContent=T('ยังไม่ได้เปิด เปลี่ยนใจเมื่อไหร่ก็กดกล่องได้เลย')};
   $('more').onclick=()=>$('info').showModal();
   async function unlock(){
     trying=true;clearInterval(timer);s.unlocking();
     for(let n=1;;n++){
       let b;
       try{b=await beacon(roundAt(cfg.open))}catch{
-        if(n===5)s.say.textContent='ยังไขกุญแจไม่ได้ ลองเช็กอินเทอร์เน็ตดูนะ กำลังลองใหม่ให้เรื่อยๆ';
+        if(n===5)s.say.textContent=T('ยังไขกุญแจไม่ได้ ลองเช็กอินเทอร์เน็ตดูนะ กำลังลองใหม่ให้เรื่อยๆ');
         await wait(n<10?1500:5000);continue;
       }
       try{const u=await tlock.unseal(sealed,b);got=clean(JSON.parse(str(zipped?unzip(new Uint8Array(u)):u)));if(!got.g.length)throw 0}
-      catch{got=null;s.say.textContent='กล่องนี้เสียหาย เปิดไม่ได้ ลองขอลิงก์ใหม่จากคนส่งนะ';s.label.textContent='เปิดไม่ได้';return}
+      catch{got=null;s.say.textContent=T('กล่องนี้เสียหาย เปิดไม่ได้ ลองขอลิงก์ใหม่จากคนส่งนะ');s.label.textContent=T('เปิดไม่ได้');return}
       break;
     }
     s.ready();
@@ -616,7 +856,7 @@ async function viewer(code){
   if(expired()) return gone();
   // กล่องแบบทันที นับ 10 วินาทีจากตอนที่เข้าหน้านี้ (เคยเปิดแล้วไม่ต้องนับ)
   let target=cfg.open;
-  if(cfg.wait){const fresh=!once||saved()===null;target=Math.max(target,Date.now()+skew+(fresh?cfg.wait*1000:0));s.el.querySelector('.top p').textContent=`${cfg.from?`${call(cfg,'กล่อง')}จาก ${cfg.from} `:''}อีกแป๊บเดียวจะเปิดได้แล้ว`}
+  if(cfg.wait){const fresh=!once||saved()===null;target=Math.max(target,Date.now()+skew+(fresh?cfg.wait*1000:0));s.el.querySelector('.top p').textContent=`${who(cfg)}${T('อีกแป๊บเดียวจะเปิดได้แล้ว')}`}
   const tick=()=>{if(trying)return;const left=Math.max(0,Math.ceil((target-Date.now()-skew)/1000));s.clock(left);if(!left)unlock()};
   timer=setInterval(tick,250);tick();
 }
@@ -629,8 +869,8 @@ function qr(prefix,num){
   const q=qrcode(0,'L');q.addData(prefix,'Byte');q.addData(num,'Numeric');q.make();return q;
 }
 async function drawCard(cfg,q){
-  const W=1080,t=look(cfg),[bg,floor,fg,title]=t.a,name=cfg.title||call(cfg,'อย่าเพิ่งปลุกกล่องนะ'),c=document.createElement('canvas'),x=c.getContext('2d');
-  const site=HOME.replace('https://','').replace(/\/$/,''),when=cfg.wait?'สแกนแล้วเปิดได้เลย':`เปิดได้ ${thai(cfg.open)}`,by=cfg.from?`จาก ${cfg.from}`:'';
+  const W=1080,t=look(cfg),[bg,floor,fg,title]=t.a,name=cfg.title||call(cfg,T('อย่าเพิ่งปลุกกล่องนะ')),c=document.createElement('canvas'),x=c.getContext('2d');
+  const site=HOME.replace('https://','').replace(/\/$/,''),when=cfg.wait?T('สแกนแล้วเปิดได้เลย'):T('เปิดได้ {0}',thai(cfg.open)),by=cfg.from?T('จาก {0}',cfg.from):'';
   const H='Mali,Anuphan,sans-serif',B='Anuphan,"Leelawadee UI",sans-serif';
   await Promise.all([document.fonts.load(`700 60px Mali`,name+'GiftPlay'),document.fonts.load(`600 36px Anuphan`,when+by+cfg.event+site)]).catch(()=>{});
   // ตัดชื่อกล่องเป็นไม่เกิน 2 บรรทัด
@@ -697,18 +937,18 @@ function maker(){
   function preview(){
     clearInterval(timer);s?.stop();
     const c=cfg();s=stage($('show'),c);
-    s.label.textContent='ลองเปิดดู';
-    if(instant){s.el.querySelector('.top p').textContent=`${c.from?`${call(c,'กล่อง')}จาก ${c.from} `:''}นับ 10 วินาทีแล้วเปิดได้เลย`}
+    s.label.textContent=T('ลองเปิดดู');
+    if(instant){s.el.querySelector('.top p').textContent=`${who(c)}${T('นับ 10 วินาทีแล้วเปิดได้เลย')}`}
     const tick=()=>s.clock(instant?10:Math.max(0,Math.ceil((c.open-Date.now())/1000)));
     tick();timer=setInterval(tick,500);
     const reveal=()=>{
-      const all=filled();if(!all.length){s.say.textContent='ใส่ของก่อนนะ';return s.shake()}
+      const all=filled();if(!all.length){s.say.textContent=T('ใส่ของก่อนนะ');return s.shake()}
       s.open(c.draw==='random'?[all[Math.floor(Math.random()*all.length)]]:all,$('msg').value.trim(),$('wish').value.trim());
-      s.again.hidden=false;s.again.textContent=call(c,'ปิดกล่อง');s.again.onclick=preview;
+      s.again.hidden=false;s.again.textContent=call(c,T('ปิดกล่อง'));s.again.onclick=preview;
     };
     s.box.onclick=reveal;
   }
-  function changed(){rev++;$('mine').hidden=val('theme')!=='custom';result=null;$('done').hidden=true;$('err').textContent='';$('msg').placeholder=THEMES[val('theme')].msg;preview();due()}
+  function changed(){rev++;$('mine').hidden=val('theme')!=='custom';result=null;$('done').hidden=true;$('err').textContent='';$('msg').placeholder=T(THEMES[val('theme')].msg);preview();due()}
 
   // ย่อรูปในเครื่อง
   async function shrink(src,max,q){
@@ -724,19 +964,19 @@ function maker(){
     $('list').replaceChildren(...items.map((g,i)=>{
       const li=make('li'),name=make('input'),acts=make('div','acts');let pic;
       if(g.i){pic=make('div','pic');const im=new Image();im.src=g.i;im.alt='';pic.append(im)}
-      else{pic=make('input','e');pic.type='text';pic.value=g.e;pic.maxLength=16;pic.setAttribute('aria-label',`อีโมจิชิ้นที่ ${i+1}`);pic.oninput=()=>{g.e=pic.value;g.sample=false;changed()}}
-      name.type='text';name.value=g.n;name.maxLength=60;name.placeholder='ชื่อของขวัญ';name.setAttribute('aria-label',`ชื่อของขวัญชิ้นที่ ${i+1}`);name.oninput=()=>{g.n=name.value;g.sample=false;changed()};
-      const up=make('label','btn',g.i?'ใช้อีโมจิ':'ใส่รูป');
+      else{pic=make('input','e');pic.type='text';pic.value=g.e;pic.maxLength=16;pic.setAttribute('aria-label',T('อีโมจิชิ้นที่ {0}',i+1));pic.oninput=()=>{g.e=pic.value;g.sample=false;changed()}}
+      name.type='text';name.value=g.n;name.maxLength=60;name.placeholder=T('ชื่อของขวัญ');name.setAttribute('aria-label',T('ชื่อของขวัญชิ้นที่ {0}',i+1));name.oninput=()=>{g.n=name.value;g.sample=false;changed()};
+      const up=make('label','btn',g.i?T('ใช้อีโมจิ'):T('ใส่รูป'));
       if(g.i) up.onclick=()=>{g.i='';rows();changed()};
       else{
-        const f=make('input');f.type='file';f.accept='image/*';f.setAttribute('aria-label',`ใส่รูปชิ้นที่ ${i+1}`);up.append(f);
+        const f=make('input');f.type='file';f.accept='image/*';f.setAttribute('aria-label',T('ใส่รูปชิ้นที่ {0}',i+1));up.append(f);
         f.onchange=async()=>{
           const file=f.files[0];if(!file)return;const u=URL.createObjectURL(file);
-          try{g.i=await shrink(u,480,.88);g.sample=false;rows();changed()}catch{$('err').textContent='เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'}finally{URL.revokeObjectURL(u)}
+          try{g.i=await shrink(u,480,.88);g.sample=false;rows();changed()}catch{$('err').textContent=T('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG')}finally{URL.revokeObjectURL(u)}
         };
       }
       if(g.i){up.tabIndex=0;up.setAttribute('role','button');up.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();up.click()}}}
-      const del=make('button','btn','ลบ');del.type='button';del.setAttribute('aria-label',`ลบชิ้นที่ ${i+1}`);del.onclick=()=>{items.splice(i,1);rows();changed()};
+      const del=make('button','btn',T('ลบ'));del.type='button';del.setAttribute('aria-label',T('ลบชิ้นที่ {0}',i+1));del.onclick=()=>{items.splice(i,1);rows();changed()};
       acts.append(up,del);li.append(pic,name,acts);return li;
     }));
     $('add').disabled=items.length>=8;
@@ -749,29 +989,29 @@ function maker(){
   // สิ่งที่ยังเป็นค่าเริ่มต้น: [แท็บ, ข้อความ]
   function pending(){
     const out=[],s=items.filter(g=>g.sample),blank=filled().filter(g=>!g.n.trim()).length,no=i=>!$(i).value.trim();
-    if(s.length) out.push([0,`ของตัวอย่าง ${s.length} ชิ้นยังไม่ได้แก้: ${s.map(g=>g.n).join(', ')}`]);
-    if(blank) out.push([0,`ของขวัญ ${blank} ชิ้นยังไม่มีชื่อ`]);
-    if(!timed) out.push([1,'เวลาเปิดยังไม่ได้เลือก']);
-    if(!seen.has(2)) out.push([2,'ธีมและกล่องยังไม่ได้ดู']);
-    if(!seen.has(3)) out.push([3,'กติกายังไม่ได้ดู']);
-    if(no('title')) out.push([4,`ชื่อกล่องยังว่าง จะใช้ “${call(cfg(),'อย่าเพิ่งปลุกกล่องนะ')}”`]);
-    if(no('msg')) out.push([4,`ข้อความตอนเปิดยังว่าง จะใช้ “${THEMES[val('theme')].msg}”`]);
-    if(no('wish')) out.push([4,'คำอวยพรยังว่าง']);
-    if(no('from')) out.push([4,'ยังไม่ได้ใส่ว่าจากใคร']);
+    if(s.length) out.push([0,T('ของตัวอย่าง {0} ชิ้นยังไม่ได้แก้: {1}',s.length,s.map(g=>g.n).join(', '))]);
+    if(blank) out.push([0,T('ของขวัญ {0} ชิ้นยังไม่มีชื่อ',blank)]);
+    if(!timed) out.push([1,T('เวลาเปิดยังไม่ได้เลือก')]);
+    if(!seen.has(2)) out.push([2,T('ธีมและกล่องยังไม่ได้ดู')]);
+    if(!seen.has(3)) out.push([3,T('กติกายังไม่ได้ดู')]);
+    if(no('title')) out.push([4,T('ชื่อกล่องยังว่าง จะใช้ “{0}”',call(cfg(),T('อย่าเพิ่งปลุกกล่องนะ')))]);
+    if(no('msg')) out.push([4,T('ข้อความตอนเปิดยังว่าง จะใช้ “{0}”',T(THEMES[val('theme')].msg))]);
+    if(no('wish')) out.push([4,T('คำอวยพรยังว่าง')]);
+    if(no('from')) out.push([4,T('ยังไม่ได้ใส่ว่าจากใคร')]);
     return out;
   }
   function due(){
     const list=pending();
-    tabs.slice(0,5).forEach((t,i)=>{const on=list.some(x=>x[0]===i);t.classList.toggle('due',on);if(on)t.setAttribute('aria-label',t.textContent+' ยังมีช่องที่ไม่ได้แก้');else t.removeAttribute('aria-label')});
-    $('todo').hidden=!list.length;$('todoh').textContent=`ยังไม่ได้แก้ ${list.length} จุด`;
-    $('todol').replaceChildren(...list.map(([i,t])=>{const li=make('li'),b=make('button','btn','แก้');b.type='button';b.setAttribute('aria-label','แก้ '+t);b.onclick=()=>go(i);li.append(make('span',null,t),b);return li}));
+    tabs.slice(0,5).forEach((t,i)=>{const on=list.some(x=>x[0]===i);t.classList.toggle('due',on);if(on)t.setAttribute('aria-label',T('{0} ยังมีช่องที่ไม่ได้แก้',t.textContent));else t.removeAttribute('aria-label')});
+    $('todo').hidden=!list.length;$('todoh').textContent=T('ยังไม่ได้แก้ {0} จุด',list.length);
+    $('todol').replaceChildren(...list.map(([i,t])=>{const li=make('li'),b=make('button','btn',T('แก้'));b.type='button';b.setAttribute('aria-label',T('แก้ {0}',t));b.onclick=()=>go(i);li.append(make('span',null,t),b);return li}));
   }
   let cur=0;const tabs=[0,1,2,3,4,5].map(i=>$('t'+i));
   function go(i,focus){
     cur=i;seen.add(i);due();tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('p'+k).hidden=k!==i});
     $('back').hidden=i===0;$('next').hidden=i===5;
     if(i===5){
-      const c=cfg(),n=filled().length,rows=[['ของข้างใน',n?`${n} ชิ้น`:'ยังไม่ได้ใส่'],['เปิดได้',instant?'ทันที นับ 10 วินาที':c.open?thai(c.open):'ยังไม่ได้เลือก'],['หน้าตา',`ธีม${THEMES[c.theme].name} ${c.box==='angpao'?'':'กล่อง'}${BOXES[c.box].name}`],['กติกา',`${c.draw==='random'?'สุ่มได้ 1 ชิ้น':'ได้ทุกชิ้น'} เปิดได้${c.times==='once'?'ครั้งเดียว':'กี่ครั้งก็ได้'}`],['หมดอายุ',c.open?thai(ends(c)):'–']];
+      const c=cfg(),n=filled().length,rows=[[T('ของข้างใน'),n?T('{0} ชิ้น',n):T('ยังไม่ได้ใส่')],[T('เปิดได้'),instant?T('ทันที นับ 10 วินาที'):c.open?thai(c.open):T('ยังไม่ได้เลือก')],[T('หน้าตา'),T(c.box==='angpao'?T('ธีม{0} {1}'):T('ธีม{0} กล่อง{1}'),T(THEMES[c.theme].name),T(BOXES[c.box].name))],[T('กติกา'),T('{0} {1}',c.draw==='random'?T('สุ่มได้ 1 ชิ้น'):T('ได้ทุกชิ้น'),c.times==='once'?T('เปิดได้ครั้งเดียว'):T('เปิดได้กี่ครั้งก็ได้'))],[T('ลิงก์หมดอายุ'),c.open?thai(ends(c)):'–']];
       $('sum').replaceChildren(...rows.map(([a,b])=>{const d=make('div');d.append(make('dt',null,a),make('dd',null,b));return d}));
     }
     if(focus)tabs[i].focus();
@@ -786,19 +1026,19 @@ function maker(){
   $('form').onsubmit=async e=>{
     e.preventDefault();if(cur!==5) return go(cur+1);$('err').textContent='';$('done').hidden=true;const mine=rev;
     const c={id:[...crypto.getRandomValues(new Uint32Array(2))].map(n=>n.toString(36)).join('').slice(0,9),...cfg()},g=filled();
-    if(!g.length) return fail(0,'ใส่ของขวัญอย่างน้อย 1 ชิ้นก่อนนะ');
-    if(!instant&&c.open<Date.now()+30000) return fail(1,'เวลาเปิดต้องเป็นอนาคต ลองเลื่อนออกไปอีกหน่อย');
+    if(!g.length) return fail(0,T('ใส่ของขวัญอย่างน้อย 1 ชิ้นก่อนนะ'));
+    if(!instant&&c.open<Date.now()+30000) return fail(1,T('เวลาเปิดต้องเป็นอนาคต ลองเลื่อนออกไปอีกหน่อย'));
     const left=pending();
     if(left.length&&!sure){$('checkl').replaceChildren(...left.map(x=>make('li',null,x[1])));$('fix').onclick=()=>{$('check').close();go(left[0][0])};return $('check').showModal()}
     sure=false;
-    $('make').disabled=true;$('make').textContent='กำลังปิดกล่อง';
+    $('make').disabled=true;$('make').textContent=T('กำลังปิดกล่อง');
     try{
       const m=$('msg').value.trim(),w=$('wish').value.trim(),pics=g.filter(x=>x.i).length;
       // ลิงก์ใช้รูปย่อ ไฟล์ใช้รูปชัด
       const size=pics>4?120:pics>1?160:220;
       const small=await Promise.all(g.map(async x=>x.i?{n:x.n,i:await shrink(x.i,size,.6)}:{n:x.n,e:x.e}));
       const [link,file]=(await Promise.all([pack(c,{m,w,g:small}),pack(c,{m,w,g:g.map(x=>x.i?{n:x.n,i:x.i}:{n:x.n,e:x.e})})])).map(u=>'z.'+b64(u));
-      const base=location.protocol==='file:'?HOME:location.href.split('#')[0],url=base+'#'+link;
+      const base=location.protocol==='file:'?HOME:location.href.split(/[?#]/)[0],url=base+'#'+link;
       // QR: ถ้ามีรูป ลองย่อลงเรื่อยๆ จนพอดี
       let tiny=null;
       for(const px of pics?[128,104,84,68]:[0]){
@@ -814,20 +1054,20 @@ function maker(){
       $('qrpart').hidden=!blob;
       if(blob){URL.revokeObjectURL($('card').src);$('card').src=URL.createObjectURL(blob);const f=new File([blob],'giftplay-qr.png',{type:'image/png'});$('shareqr').hidden=!navigator.canShare?.({files:[f]})}
       $('qrnote').hidden=!pics&&!!blob;
-      $('qrnote').textContent=blob?'รูปของขวัญใน QR ถูกย่อเล็กมากจึงไม่ค่อยชัด ถ้าอยากให้ชัดส่งเป็นลิงก์หรือไฟล์แทน':`${pics?'รูป':'ข้อความ'}ในกล่องนี้ใหญ่เกินกว่าจะใส่ QR ได้ ลอง${pics?'ใช้อีโมจิแทนรูป หรือใส่รูปน้อยลง':'เขียนให้สั้นลง'} หรือส่งเป็นลิงก์หรือไฟล์`;
+      $('qrnote').textContent=blob?T('รูปของขวัญใน QR ถูกย่อเล็กมากจึงไม่ค่อยชัด ถ้าอยากให้ชัดส่งเป็นลิงก์หรือไฟล์แทน'):pics?T('รูปในกล่องนี้ใหญ่เกินกว่าจะใส่ QR ได้ ลองใช้อีโมจิแทนรูป หรือใส่รูปน้อยลง หรือส่งเป็นลิงก์หรือไฟล์'):T('ข้อความในกล่องนี้ใหญ่เกินกว่าจะใส่ QR ได้ ลองเขียนให้สั้นลง หรือส่งเป็นลิงก์หรือไฟล์');
       const web=location.protocol!=='file:';
       $('linkpart').hidden=$('copy').hidden=!web;
       $('url').value=url;
-      $('size').textContent=url.length<2000?'ลิงก์สั้น ส่งในแชตได้เลย':`ลิงก์ยาว ${url.length.toLocaleString('th-TH')} ตัวอักษร เพราะ${pics?'มีรูปอยู่ข้างใน':'ข้อความเยอะ'} Discord ส่งไม่ได้ แอปอื่นลองส่งให้ตัวเองเปิดดูก่อน ถ้าลิงก์ขาดให้ส่งเป็นไฟล์แทน`;
-      $('until').textContent=`ใช้ได้ถึง ${thai(ends(c))}`;
-      $('done').hidden=false;$('copy').textContent='คัดลอกลิงก์';$('done').scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'});
-    }catch(x){$('err').textContent=mine!==rev?'มีการแก้ข้อมูลระหว่างปิดกล่อง กดอีกครั้งนะ':'ปิดกล่องไม่สำเร็จ ลองใหม่อีกครั้ง';if(mine===rev)console.error(x)}
-    $('make').disabled=false;$('make').textContent='ปิดกล่องพร้อมส่ง';
+      $('size').textContent=url.length<2000?T('ลิงก์สั้น ส่งในแชตได้เลย'):T(pics?T('ลิงก์ยาว {0} ตัวอักษร เพราะมีรูปอยู่ข้างใน Discord ส่งไม่ได้ แอปอื่นลองส่งให้ตัวเองเปิดดูก่อน ถ้าลิงก์ขาดให้ส่งเป็นไฟล์แทน'):T('ลิงก์ยาว {0} ตัวอักษร เพราะข้อความเยอะ Discord ส่งไม่ได้ แอปอื่นลองส่งให้ตัวเองเปิดดูก่อน ถ้าลิงก์ขาดให้ส่งเป็นไฟล์แทน'),url.length.toLocaleString(LOCALE));
+      $('until').textContent=T('ใช้ได้ถึง {0}',thai(ends(c)));
+      $('done').hidden=false;$('copy').textContent=T('คัดลอกลิงก์');$('done').scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'});
+    }catch(x){$('err').textContent=mine!==rev?T('มีการแก้ข้อมูลระหว่างปิดกล่อง กดอีกครั้งนะ'):T('ปิดกล่องไม่สำเร็จ ลองใหม่อีกครั้ง');if(mine===rev)console.error(x)}
+    $('make').disabled=false;$('make').textContent=T('ปิดกล่องพร้อมส่ง');
   };
   $('peek').onclick=()=>$('show').scrollIntoView({behavior:still()?'auto':'smooth'});
   $('copy').onclick=async()=>{
-    try{await navigator.clipboard.writeText(result.url);$('copy').textContent='คัดลอกแล้ว'}
-    catch{$('url').select();$('copy').textContent=document.execCommand('copy')?'คัดลอกแล้ว':'กดค้างที่ลิงก์เพื่อคัดลอก'}
+    try{await navigator.clipboard.writeText(result.url);$('copy').textContent=T('คัดลอกแล้ว')}
+    catch{$('url').select();$('copy').textContent=document.execCommand('copy')?T('คัดลอกแล้ว'):T('กดค้างที่ลิงก์เพื่อคัดลอก')}
   };
   $('saveqr').onclick=()=>{const a=make('a');a.href=$('card').src;a.download='giftplay-qr.png';a.click()};
   $('shareqr').onclick=()=>navigator.share({files:[new File([result.blob],'giftplay-qr.png',{type:'image/png'})]}).catch(()=>{});
@@ -836,18 +1076,31 @@ function maker(){
     const a=make('a');a.href=URL.createObjectURL(new Blob([PAGE.replace(tag+'<',()=>tag+result.file+'<')],{type:'text/html'}));
     a.download='gift-box.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
   };
-  rows();changed();go(0);
+  // สลับภาษาโดยไม่ล้างของที่ใส่ไว้
+  function relang(l){
+    if($('make').disabled) return;
+    if(l) setLang(l);
+    if(l) try{history.replaceState(null,'',withLang(l))}catch{}
+    translate(document.body);document.title=T('GiftPlay กล่องของขวัญตั้งเวลา');
+    $('langs').replaceChildren(langs(relang));
+    items.forEach(g=>{if(g.sample)g.n=T(g.th)});
+    $('make').textContent=T('ปิดกล่องพร้อมส่ง');$('copy').textContent=T('คัดลอกลิงก์');
+    rows();changed();go(cur);
+  }
+  items.forEach(g=>g.th=g.n);
+  go(0);relang();
 }
 
 // ล้างบันทึกของกล่องที่หมดอายุแล้ว
 for(const k of records()) if(!(Number(localStorage.getItem(k).split('|')[1])>Date.now())) localStorage.removeItem(k);
 $('infob').onclick=()=>$('info').showModal();
 $('infox').onclick=()=>$('info').close();
-$('info').addEventListener('close',()=>{$('forget').disabled=false;$('forget').textContent='ลบข้อมูลที่จำไว้ในเครื่องนี้'});
-$('forget').onclick=()=>{records().forEach(k=>localStorage.removeItem(k));$('forget').textContent='ลบแล้ว';$('forget').disabled=true};
+$('info').addEventListener('close',()=>{$('forget').disabled=false;$('forget').textContent=T('ลบข้อมูลที่จำไว้ในเครื่องนี้')});
+$('forget').onclick=()=>{records().forEach(k=>localStorage.removeItem(k));$('forget').textContent=T('ลบแล้ว');$('forget').disabled=true};
 
 const code=$('data').textContent.trim()||location.hash.slice(1);
 addEventListener('hashchange',()=>location.reload());
+translate(document.body);
 code?viewer(code):maker();
 }
 </script>
